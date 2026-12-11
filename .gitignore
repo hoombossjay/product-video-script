@@ -1,0 +1,7 @@
+outputs/
+.env
+.env.*
+*.zip
+__pycache__/
+.DS_Store
+Thumbs.db

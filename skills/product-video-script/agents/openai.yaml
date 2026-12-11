@@ -1,0 +1,4 @@
+interface:
+  display_name: "商品腳本（學員版）"
+  short_description: "帶短影音新手從商品資料出發，完成可試念的口播腳本與逐段拍攝表"
+  default_prompt: "請使用 $product-video-script，帶我從推車範例開始，完成一支商品短影音腳本與拍攝表。"
