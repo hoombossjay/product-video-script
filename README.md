@@ -1,16 +1,21 @@
 # 商品腳本（學員版）
 
-版本 **1.1.0**。使用Codex，從商品資料完成口播、逐段拍攝表與準備清單。支援一般單支模式，以及同一商品三個不同生活情境的課堂三腳本模式。
+版本 **1.2.0**。使用Codex，從商品資料完成口播、逐段拍攝表與準備清單。支援一般單支模式，以及同一商品三個不同生活情境的課堂三腳本模式。
 
 ## 貼進Codex安裝
 ```text
 請使用 skill-installer，從以下 GitHub 資料夾安裝 product-video-script：
-https://github.com/hoombossjay/product-video-script/tree/v1.1.0/skills/product-video-script
+https://github.com/hoombossjay/product-video-script/tree/v1.2.0/skills/product-video-script
 
-安裝後請確認版本為 1.1.0，且 SKILL.md、agents、assets、references 都完整。
+安裝後請確認版本為 1.2.0，且 SKILL.md、agents、assets、references 都完整。
 請回報實際安裝位置。若已有同名 Skill，先告訴我位置與版本，不要直接覆蓋。
 ```
 安裝完成後在下一則訊息使用；如果尚未載入，重新開啟Codex。完整說明見 [INSTALL.md](INSTALL.md)。
+
+## 新版增加什麼
+先依資料選問題解決、故事或選購比較寫法；每份稿附逐句續看與購買理由檢查，發現問題先修稿。保留單支模式與課堂三腳本模式，不放專家人名。片長依口播與動作估算，不固定每句幾秒。
+
+[查看寫法與兩道檢查](skills/product-video-script/references/script-review.md)
 
 ## 12/23課堂入口
 - [學員講義與操作指令](WORKSHOP.md)
