@@ -1,4 +1,4 @@
 interface:
   display_name: "商品腳本（學員版）"
-  short_description: "從商品資料完成單支腳本，或三個生活情境的完整口播與拍攝表"
-  default_prompt: "請使用 $product-video-script，進入課堂三腳本模式，用推車範例完成三個不同情境的腳本與拍攝表。"
+  short_description: "選推車、隨身鏡或自己的商品，跟著提問完成三份腳本與拍攝表，也可只寫一支"
+  default_prompt: "請用 $product-video-script 帶我開始課堂實作。"
