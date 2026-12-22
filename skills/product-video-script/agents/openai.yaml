@@ -1,4 +1,4 @@
 interface:
   display_name: "商品腳本（學員版）"
-  short_description: "從商品訪談與三情境腳本開始，依個人定稿審稿、配音、上字幕並自動快剪"
+  short_description: "從三情境腳本與審稿，延伸 100 個短影音選題，或接續配音與自動快剪"
   default_prompt: "請用 $product-video-script 帶我開始實作，寫好腳本後再選一支做成影片。"

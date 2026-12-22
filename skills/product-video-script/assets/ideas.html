@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@PRODUCT@@｜短影音選題</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:#23241f;font:16px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif}
+main{max-width:1190px;margin:auto;padding:32px 5% 70px}.top{color:#ac3716;font-size:14px;font-weight:bold;letter-spacing:.12em}
+h1{font-size:clamp(29px,5vw,54px);line-height:1.24;margin:18px 0 10px;overflow-wrap:anywhere}
+strong{color:#b13913}nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:2px solid;padding:18px 0 12px;margin-top:24px}
+select,button,input{font:inherit;border:1px solid #c1bdb1;padding:8px;background:white;color:inherit;border-radius:5px;min-width:0}
+button{cursor:pointer}button[aria-pressed=true]{background:#252621;color:white}input{width:170px;flex:1 0 135px}
+#count{font-size:14px;font-weight:700;margin:5px 0 14px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+article{background:white;border-top:3px solid #23241f;padding:19px 22px;overflow-wrap:anywhere}
+article[data-pick="是"]{border-color:#c54721}article[data-pick="是"] b:after{content:" ★";color:#b13913}
+header{display:flex;gap:12px;color:#5b5d54;font-size:14px;flex-wrap:wrap}
+b{font-variant-numeric:tabular-nums;color:#ac3716}h2{line-height:1.45;margin:16px 0 10px;font-size:22px}
+p{margin:0 0 12px}footer{font-size:14px;color:#5b5d54;border-top:1px solid #eeeae0;padding-top:10px}
+@media print{nav{display:none}article{break-inside:avoid}main{padding:0}}
+</style>
+<main>
+<div class="top">短影音選題　/　5 × 5 × 4</div>
+<h1>@@PRODUCT@@</h1>
+<p>5 個買家需求 × 5 種切角 × 4 種拍法，共 <strong>100 個候選題目</strong>。畫面均待拍攝，商品效果須以實拍確認。</p>
+<p>選好後，在原對話告訴 Codex「把 T001 寫成腳本」，換成你選的編號即可。</p>
+<nav aria-label="篩選選題">
+<select aria-label="買家需求"><option value="">所有需求</option></select>
+<select aria-label="切角"><option value="">所有切角</option></select>
+<select aria-label="拍法"><option value="">所有拍法</option></select>
+<input type="search" aria-label="搜尋" placeholder="找編號或關鍵字">
+<button id="pick" aria-pressed="false">★ 優先試拍</button><button id="reset">重設</button>
+</nav>
+<div id="count" aria-live="polite">100 / 100</div>
+<section>@@ROWS@@</section>
+</main>
+<script>
+const cards=Array.from(document.querySelectorAll('article')),sel=Array.from(document.querySelectorAll('select'));
+const q=document.querySelector('input'), pick=document.querySelector('#pick'), reset=document.querySelector('#reset');
+const label=(c,i)=>c.querySelectorAll('span')[i].textContent;
+sel.forEach((s,i)=>{for(const v of new Set(cards.map(c=>label(c,i))))s.add(new Option(v,v));s.onchange=filter});
+function filter(){
+ let n=0;
+ for(const c of cards){
+ c.hidden=sel.some((s,i)=>s.value && s.value!==label(c,i)) || (pick.getAttribute('aria-pressed')==='true' && !c.dataset.pick) || !c.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+ if(!c.hidden)n++;
+ }
+ document.querySelector('#count').textContent=n?n+' / '+cards.length+'　符合條件':'找不到符合的題目，請換個關鍵字或重設篩選。';
+}
+q.oninput=filter;
+pick.hidden=!cards.some(c=>c.dataset.pick);
+pick.onclick=()=>{pick.setAttribute('aria-pressed',String(pick.getAttribute('aria-pressed')!=='true'));filter()};
+reset.onclick=()=>{sel.forEach(s=>s.value='');q.value='';pick.setAttribute('aria-pressed','false');filter()};
+filter();
+</script></html>
